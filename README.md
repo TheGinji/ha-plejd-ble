@@ -240,8 +240,9 @@ Remove the integration via **Settings → Devices & services**. The locally stor
 
 Custom integrations have no official quality score from Home Assistant. This is what we checked ourselves:
 
-- More than 140 automated tests, with at least 95% coverage. The workflow fails a run below that limit.
-- The tests run on every change and every week, on the oldest supported version of Home Assistant and on the newest one the test library supports. They use the test library for custom integrations (pytest-homeassistant-custom-component). Its latest release is from 25 October 2026 and installs Home Assistant 2026.10.4, so on 26 and 30 November 2026 every automated run, including the extra check on the upcoming beta version, used 2026.10.4. Home Assistant 2026.11 was therefore tested on the real installation only, see below, and the same goes for newer versions until the library catches up.
+- More than 150 automated tests (157 at the moment), with at least 95% coverage (99.3% at the moment). The workflow fails a run below 95%.
+- The tests run on every change and every week, on the oldest supported version of Home Assistant (2026.10.4) and on the newest one (2026.12.0 at the time of writing). The newest version uses Home Assistant's own test plugin (pytest-homeassistant), which has a release for every Home Assistant version. The oldest version still uses the earlier test library (pytest-homeassistant-custom-component), because its last release is for 2026.10. A third job tries the upcoming beta version once the plugin has a pre-release for it, and may fail without blocking a change.
+- Until 4 December 2026 every automated run used Home Assistant 2026.10.4, because the earlier test library had no newer release. Home Assistant 2026.11 itself was therefore tested on the real installation only, see below.
 - [Hassfest](https://developers.home-assistant.io/blog/2020/04/16/hassfest/) and the HACS check, without exceptions. Both also run every week.
 - Tests that check that the parts of pyplejd we use do not change.
 - [quality_scale.yaml](custom_components/plejd_ble/quality_scale.yaml): our own assessment against the [Home Assistant Integration Quality Scale](https://www.home-assistant.io/docs/quality_scale/), rule by rule. It is not an official score. The result per level is in the table below.
