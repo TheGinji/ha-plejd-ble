@@ -9,10 +9,6 @@ from typing import Any
 from unittest.mock import MagicMock
 
 from pyplejd import PLEJD_SERVICE, AuthenticationError, ConnectionError as PlejdConnectionError
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
@@ -28,6 +24,7 @@ from custom_components.plejd_ble.const import DOMAIN
 
 from . import NUMBER_OF_ENTITIES, get_device_entry, setup_integration
 from .conftest import STORE_KEY
+from .testlib import MockConfigEntry, async_fire_time_changed
 
 
 async def test_fresh_cache_does_not_use_the_cloud(

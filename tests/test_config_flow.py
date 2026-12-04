@@ -8,13 +8,14 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 from pyplejd import AuthenticationError, ConnectionError as PlejdConnectionError
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.config_entries import SOURCE_BLUETOOTH, SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
 from custom_components.plejd_ble.const import CONF_SITE_ID, CONF_SITE_TITLE, DOMAIN
+
+from .testlib import MockConfigEntry
 
 SITE_1 = {"siteId": "site-1", "title": "Voorbeeldstraat 1", "deviceCount": 7}
 SITE_2 = {"siteId": "site-2", "title": "Vakantiehuis", "deviceCount": 3}
