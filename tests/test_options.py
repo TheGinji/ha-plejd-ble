@@ -7,14 +7,13 @@ from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
 from custom_components.plejd_ble.site import PlejdSite
 
 from . import setup_integration
+from .testlib import MockConfigEntry
 
 # De apparaten op netstroom in tests/fixtures/site_details.json.
 POWERED = ["A0B1C2000001", "A0B1C2000002", "A0B1C2000003", "A0B1C2000004", "A0B1C2000005"]

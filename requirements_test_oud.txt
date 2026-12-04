@@ -1,0 +1,5 @@
+# Voor de test op Home Assistant 2026.10, de oudste ondersteunde versie. Voor die versie
+# bestaat alleen de oude testbibliotheek; deze laatste release zet 2026.10.4 vast.
+# Niet samen installeren met pytest-homeassistant (zelfde fixtures).
+pytest-homeassistant-custom-component==0.13.375
+pyplejd==0.22.1

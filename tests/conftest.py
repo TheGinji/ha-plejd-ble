@@ -14,7 +14,6 @@ from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 from pyplejd.cloud import PlejdCloudSite
 from pyplejd.cloud.site_details import SiteDetails
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
@@ -23,15 +22,22 @@ from homeassistant.util import dt as dt_util
 from custom_components.plejd_ble.const import CONF_SITE_ID, CONF_SITE_TITLE, DOMAIN
 
 from . import setup_integration
+from .testlib import OLD_LIBRARY, MockConfigEntry
 
 FIXTURES = Path(__file__).parent / "fixtures"
 ENTRY_ID = "test-entry-id"
 STORE_KEY = f"{DOMAIN}.{ENTRY_ID}"
 
 
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Laat Home Assistant onze integratie in custom_components vinden."""
+if OLD_LIBRARY:
+
+    @pytest.fixture(autouse=True)
+    def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
+        """Laat Home Assistant onze integratie in custom_components vinden.
+
+        Alleen de oude testbibliotheek (Home Assistant 2026.10) heeft dit nodig. In het
+        officiële pakket zet de hass-fixture eigen integraties zelf aan.
+        """
 
 
 @pytest.fixture

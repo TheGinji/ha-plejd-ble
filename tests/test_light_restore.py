@@ -4,11 +4,6 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    mock_restore_cache_with_extra_data,
-)
-
 from homeassistant.core import HomeAssistant, State
 
 from . import (
@@ -20,6 +15,7 @@ from . import (
     push_state,
     setup_entry,
 )
+from .testlib import MockConfigEntry, mock_restore_cache_with_extra_data
 
 
 async def test_color_temperature_is_restored_after_a_restart(

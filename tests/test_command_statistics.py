@@ -6,10 +6,6 @@ from datetime import timedelta
 from unittest.mock import AsyncMock, patch
 
 from pyplejd.interface.plejd_light import PlejdLight
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
 
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
@@ -17,6 +13,7 @@ from homeassistant.util import dt as dt_util
 from custom_components.plejd_ble.diagnostics import async_get_config_entry_diagnostics
 
 from . import DIMMER, get_device, get_entity, get_entity_id, push_state
+from .testlib import MockConfigEntry, async_fire_time_changed
 
 
 async def light_command(

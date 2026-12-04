@@ -13,7 +13,6 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from freezegun.api import FrozenDateTimeFactory
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
@@ -25,6 +24,7 @@ from custom_components.plejd_ble.signal_quality import signal_label
 from custom_components.plejd_ble.site import PlejdSite
 
 from . import CEILING_1, DIMMER, get_device, get_entity, get_entity_id, setup_entry
+from .testlib import MockConfigEntry
 
 GREEN = "\U0001F7E2"
 WHITE = "⚪"

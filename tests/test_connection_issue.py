@@ -7,11 +7,6 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.util import dt as dt_util
@@ -19,6 +14,7 @@ from homeassistant.util import dt as dt_util
 from custom_components.plejd_ble.const import DOMAIN
 
 from .conftest import ENTRY_ID
+from .testlib import MockConfigEntry, async_fire_time_changed
 
 ISSUE_ID = f"mesh_disconnected_{ENTRY_ID}"
 

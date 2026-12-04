@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import json
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from homeassistant.core import HomeAssistant
 
 from custom_components.plejd_ble.diagnostics import async_get_config_entry_diagnostics
+
+from .testlib import MockConfigEntry
 
 
 async def test_diagnostics_hide_private_data(

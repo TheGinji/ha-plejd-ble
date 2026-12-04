@@ -9,7 +9,6 @@ from typing import Any
 from unittest.mock import AsyncMock, patch
 
 from pyplejd import ConnectionError as PlejdConnectionError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
@@ -21,6 +20,7 @@ from custom_components.plejd_ble.const import DOMAIN
 
 from . import get_device_entry, get_entity_id, setup_entry, setup_integration
 from .conftest import ENTRY_ID, STORE_KEY
+from .testlib import MockConfigEntry
 
 ISSUE_ID = f"cloud_unreachable_{ENTRY_ID}"
 

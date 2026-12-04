@@ -1,2 +1,8 @@
-pytest-homeassistant-custom-component
+# Testbibliotheek van Home Assistant zelf. Elke release zet de bijpassende Home Assistant
+# vast, dus de nieuwste hier is ook de nieuwste Home Assistant.
+pytest-homeassistant
+# Wat onze eigen tests en pytest-instellingen zelf gebruiken.
+pytest-asyncio
+pytest-cov
+pytest-freezer
 pyplejd==0.22.1

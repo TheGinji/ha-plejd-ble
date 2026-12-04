@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 
 from custom_components.plejd_ble.const import DOMAIN
 
 from . import RELAY_A, RELAY_B, get_device
+from .testlib import MockConfigEntry
 
 
 async def test_registry_fields_are_plain_values(

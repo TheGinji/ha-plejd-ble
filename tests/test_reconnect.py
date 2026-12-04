@@ -8,15 +8,12 @@ import logging
 from types import SimpleNamespace
 
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
 
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
 from . import setup_integration
+from .testlib import MockConfigEntry, async_fire_time_changed
 
 
 async def advance(hass: HomeAssistant, seconds: int) -> None:

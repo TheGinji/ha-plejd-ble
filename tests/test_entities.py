@@ -8,7 +8,6 @@ from unittest.mock import AsyncMock, patch
 from pyplejd.interface.plejd_light import PlejdLight
 from pyplejd.interface.plejd_relay import PlejdRelay
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -26,6 +25,7 @@ from . import (
     push_state,
     push_update,
 )
+from .testlib import MockConfigEntry
 
 
 async def test_light_is_unknown_until_status_arrives(
