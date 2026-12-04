@@ -1,7 +1,7 @@
 # Plejd BLE (revised)
 
 [![HACS: Custom repository](https://img.shields.io/badge/HACS-Custom%20repository-orange.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
-[![Home Assistant: tested on 2026.10 and 2026.11](https://img.shields.io/badge/Home%20Assistant-tested%20on%202026.10%20and%202026.11-41BDF5.svg)](https://www.home-assistant.io/)
+[![Home Assistant: tested on 2026.10, 2026.11 and 2026.12](https://img.shields.io/badge/Home%20Assistant-tested%20on%202026.10%2C%202026.11%20and%202026.12-41BDF5.svg)](https://www.home-assistant.io/)
 [![Release](https://img.shields.io/github/v/release/TheGinji/ha-plejd-ble?include_prereleases)](https://github.com/TheGinji/ha-plejd-ble/releases)
 [![Tests](https://github.com/TheGinji/ha-plejd-ble/actions/workflows/tests.yaml/badge.svg)](https://github.com/TheGinji/ha-plejd-ble/actions/workflows/tests.yaml)
 [![Validate](https://github.com/TheGinji/ha-plejd-ble/actions/workflows/validate.yaml/badge.svg)](https://github.com/TheGinji/ha-plejd-ble/actions/workflows/validate.yaml)
@@ -63,7 +63,7 @@ You need:
 - A Bluetooth adapter in Home Assistant, or an [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy.html) within range of your Plejd devices.
 - An account for the Plejd app.
 
-Requires Home Assistant 2026.10 or newer. HACS checks this when you install. Tested with 2026.10 and 2026.11, see [Quality](#quality) for what was tested where.
+Requires Home Assistant 2026.10 or newer. HACS checks this when you install. Tested with 2026.10, 2026.11 and 2026.12, see [Quality](#quality) for what was tested where.
 
 Languages: Dutch and English. German and French texts are included too, but they were translated with AI and have not been reviewed by a native speaker. Feedback is welcome from anyone who reads and writes these languages.
 
@@ -263,7 +263,7 @@ A level counts only when all its rules and those of the levels below are met. Be
 
 ### Tested on a real installation
 
-The maker's installation: 31 devices, a Raspberry Pi with built-in Bluetooth, Home Assistant 2026.11 (2026.11.2, later 2026.11.3) and pyplejd 0.22.1.
+The maker's installation: 31 devices, a Raspberry Pi with built-in Bluetooth, Home Assistant 2026.11 (2026.11.2, later 2026.11.3, since 4 December 2026 2026.12.0) and pyplejd 0.22.1.
 
 - Lights on, off and dimming from Home Assistant. The device confirms after about 1.1 seconds on average.
 - The immediate tile after a command.
@@ -280,6 +280,7 @@ The maker's installation: 31 devices, a Raspberry Pi with built-in Bluetooth, Ho
 - The signal sensors and last seen.
 - Version 0.2.19 on Home Assistant 2026.11.3: the options list marks the device you are connected through with 🔗, together with its measurement from the start of the connection. Fifteen minutes later, without a new connection, it showed 🔗 and a dash, while the measurements of the other devices kept changing.
 - Version 0.2.20 on Home Assistant 2026.11.3: more than 30 hours connected through the same device (a DWN-02 downlight), with one connection event in the diagnostics, no failed keep-alive, no unprocessable message and no repair notice. In that time 16 commands were sent: 13 were confirmed after 1.2 seconds on average (at most 1.76), 2 changed nothing, 1 was replaced by a newer command and none went unconfirmed.
+- Version 0.2.20 on Home Assistant 2026.12.0: more than 20 hours connected through the same device (a CCL-01), with one connection event in the diagnostics, no failed keep-alive, no unprocessable message, no repair notice, and no line from plejd_ble or pyplejd in the Home Assistant log. In that time 5 commands were sent: 4 were confirmed after 1.07 seconds on average (at most 1.17) and 1 changed nothing.
 - A restart of Home Assistant with a stored device list that was eleven hours old: the integration started from the stored list, and the last cloud sync still said eleven hours.
 
 **Not tested yet:**
