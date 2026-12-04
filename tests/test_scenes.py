@@ -9,7 +9,6 @@ from freezegun.api import FrozenDateTimeFactory
 
 from pyplejd.interface.plejd_scene import PlejdScene
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -19,6 +18,7 @@ from custom_components.plejd_ble.const import DOMAIN
 
 from . import get_entity, get_entity_id
 from .conftest import ENTRY_ID
+from .testlib import MockConfigEntry
 
 VISIBLE_SCENE = f"{ENTRY_ID}:scene:scene-1"
 HIDDEN_SCENE = f"{ENTRY_ID}:scene:scene-2"

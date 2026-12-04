@@ -9,7 +9,6 @@ from typing import Any
 
 from pyplejd import ConnectionError as PlejdConnectionError
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
@@ -20,6 +19,7 @@ from custom_components.plejd_ble.const import DOMAIN
 
 from . import SPOT, get_entity_id, setup_integration
 from .conftest import ENTRY_ID, STORE_KEY
+from .testlib import MockConfigEntry
 
 SPOT_DEVICE_ID = "A0B1C2000004"
 

@@ -7,20 +7,18 @@ from types import SimpleNamespace
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
 
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
 from custom_components.plejd_ble.signal_quality import signal_label
 
+from .testlib import MockConfigEntry, async_fire_time_changed
+
 GREEN = "\U0001F7E2"
 ORANGE = "\U0001F7E0"
 RED = "\U0001F534"
-WHITE = "\u26AA"
+WHITE = "⚪"
 DIMMER_ADDRESS = "A0:B1:C2:00:00:01"
 BED_ADDRESS = "A0:B1:C2:00:00:02"
 
@@ -38,7 +36,7 @@ def service_info(address: str, rssi: int) -> SimpleNamespace:
         (-66, f"{ORANGE} -66 dBm"),
         (-80, f"{ORANGE} -80 dBm"),
         (-81, f"{RED} -81 dBm"),
-        (None, f"{WHITE} \u2013 dBm"),
+        (None, f"{WHITE} – dBm"),
     ],
 )
 def test_signal_label_colors(rssi: int | None, expected: str) -> None:
