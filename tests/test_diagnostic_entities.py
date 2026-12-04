@@ -6,12 +6,6 @@ from collections.abc import Callable
 from datetime import timedelta
 from types import SimpleNamespace
 
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-    mock_restore_cache_with_extra_data,
-)
-
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import entity_registry as er
@@ -32,6 +26,11 @@ from . import (
     setup_integration,
 )
 from .conftest import ENTRY_ID
+from .testlib import (
+    MockConfigEntry,
+    async_fire_time_changed,
+    mock_restore_cache_with_extra_data,
+)
 
 MESH_CONNECTED = f"{ENTRY_ID}:mesh_connected"
 POWERED_UNITS = ["A0B1C2000001:O:0", "A0B1C2000002:O:0", "A0B1C2000003:O:0", "A0B1C2000004:O:0", "A0B1C2000005:O:0"]
