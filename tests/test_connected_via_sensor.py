@@ -4,12 +4,11 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from homeassistant.core import HomeAssistant
 
 from . import DIMMER, get_device, get_entity_id
 from .conftest import ENTRY_ID
+from .testlib import MockConfigEntry
 
 
 async def test_connected_via_sensor_shows_the_unit(
