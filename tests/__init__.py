@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.entity_platform import async_get_platforms
 
 from custom_components.plejd_ble.const import DOMAIN
+
+from .testlib import MockConfigEntry
 
 # Unieke ID's van de entiteiten in tests/fixtures/site_details.json.
 DIMMER = "A0B1C2000001:O:0"  # Zithoek
