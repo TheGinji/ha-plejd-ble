@@ -63,7 +63,7 @@ You need:
 - A Bluetooth adapter in Home Assistant, or an [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy.html) within range of your Plejd devices.
 - An account for the Plejd app.
 
-Requires Home Assistant 2026.10 or newer. HACS checks this when you install. Tested with 2026.10 and 2026.11.
+Requires Home Assistant 2026.10 or newer. HACS checks this when you install. Tested with 2026.10 and 2026.11, see [Quality](#quality) for what was tested where.
 
 Languages: Dutch and English. German and French texts are included too, but they were translated with AI and have not been reviewed by a native speaker. Feedback is welcome from anyone who reads and writes these languages.
 
@@ -241,7 +241,7 @@ Remove the integration via **Settings → Devices & services**. The locally stor
 Custom integrations have no official quality score from Home Assistant. This is what we checked ourselves:
 
 - More than 140 automated tests, with at least 95% coverage. The workflow fails a run below that limit.
-- The tests run on every change and every week on the newest Home Assistant, and also on the oldest supported version. An extra check on the upcoming beta version warns earlier about changes, but blocks nothing.
+- The tests run on every change and every week, on the oldest supported version of Home Assistant and on the newest one the test library supports. They use the test library for custom integrations (pytest-homeassistant-custom-component). Its latest release is from 25 October 2026 and installs Home Assistant 2026.10.4, so on 26 and 30 November 2026 every automated run, including the extra check on the upcoming beta version, used 2026.10.4. Home Assistant 2026.11 was therefore tested on the real installation only, see below, and the same goes for newer versions until the library catches up.
 - [Hassfest](https://developers.home-assistant.io/blog/2020/04/16/hassfest/) and the HACS check, without exceptions. Both also run every week.
 - Tests that check that the parts of pyplejd we use do not change.
 - [quality_scale.yaml](custom_components/plejd_ble/quality_scale.yaml): our own assessment against the [Home Assistant Integration Quality Scale](https://www.home-assistant.io/docs/quality_scale/), rule by rule. It is not an official score. The result per level is in the table below.
@@ -262,7 +262,7 @@ A level counts only when all its rules and those of the levels below are met. Be
 
 ### Tested on a real installation
 
-The maker's installation: 31 devices, a Raspberry Pi with built-in Bluetooth, Home Assistant 2026.11.2 and pyplejd 0.22.1.
+The maker's installation: 31 devices, a Raspberry Pi with built-in Bluetooth, Home Assistant 2026.11 (2026.11.2, later 2026.11.3) and pyplejd 0.22.1.
 
 - Lights on, off and dimming from Home Assistant. The device confirms after about 1.1 seconds on average.
 - The immediate tile after a command.
@@ -278,6 +278,7 @@ The maker's installation: 31 devices, a Raspberry Pi with built-in Bluetooth, Ho
 - The guard against unprocessable messages: an empty message from the mesh, which makes pyplejd fail, was caught on the real installation, twice. Only that one message was lost, and the connection kept working.
 - The signal sensors and last seen.
 - Version 0.2.19 on Home Assistant 2026.11.3: the options list marks the device you are connected through with 🔗, together with its measurement from the start of the connection. Fifteen minutes later, without a new connection, it showed 🔗 and a dash, while the measurements of the other devices kept changing.
+- Version 0.2.20 on Home Assistant 2026.11.3: more than 30 hours connected through the same device (a DWN-02 downlight), with one connection event in the diagnostics, no failed keep-alive, no unprocessable message and no repair notice. In that time 16 commands were sent: 13 were confirmed after 1.2 seconds on average (at most 1.76), 2 changed nothing, 1 was replaced by a newer command and none went unconfirmed.
 - A restart of Home Assistant with a stored device list that was eleven hours old: the integration started from the stored list, and the last cloud sync still said eleven hours.
 
 **Not tested yet:**
