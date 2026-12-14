@@ -220,8 +220,9 @@ class PlejdSite:
         """Vang fouten op in het verwerken van berichten uit het mesh, per apparaat.
 
         pyplejd verwerkt elk bericht uit het mesh zonder foutafhandeling. Een bericht
-        met een leeg stuk gegevens laat een lamp crashen, en bij een bericht aan alle
-        apparaten krijgen de overige apparaten het dan niet meer. Door elk apparaat
+        met een leeg stuk gegevens liet een lamp crashen, tot pyplejd 0.22.3 dat zelf
+        opving. Bij een bericht aan alle apparaten kregen de overige apparaten het dan
+        niet meer, en een ander kapot bericht kan hetzelfde doen. Door elk apparaat
         apart af te schermen, gaat een kapot bericht verloren, maar alleen dat.
         """
         for device in self.manager.devices:
