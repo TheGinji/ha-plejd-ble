@@ -11,6 +11,7 @@ from pyplejd.ble.lastdata import LastData
 from homeassistant.core import HomeAssistant
 
 from custom_components.plejd_ble.diagnostics import async_get_config_entry_diagnostics
+from custom_components.plejd_ble.site import PlejdSite
 
 from .testlib import MockConfigEntry
 
@@ -20,16 +21,46 @@ def empty_state_message() -> LastData:
     return LastData(address=0, command=LastData.CMD_GROUP_OUTPUT_STATE, payload=[])
 
 
-async def test_message_with_empty_content_is_caught_and_counted(
+def add_failing_device(site: PlejdSite) -> SimpleNamespace:
+    """Sluit een apparaat aan dat bij elk bericht faalt, met onze afscherming eromheen."""
+    bad = SimpleNamespace(
+        address=0,
+        rxAddress=0,
+        parse_lastdata=AsyncMock(side_effect=IndexError("kapot")),
+    )
+    site.manager.devices.append(bad)
+    site._guard_message_handlers()
+    return bad
+
+
+async def test_pyplejd_ignores_an_empty_message_itself(
+    hass: HomeAssistant, loaded_entry: MockConfigEntry
+) -> None:
+    """Sinds pyplejd 0.22.3 laat een leeg bericht geen apparaat meer falen."""
+    site = loaded_entry.runtime_data
+
+    await site.manager.lastdata_callback(empty_state_message())
+
+    assert site.message_errors == 0
+
+
+async def test_failing_message_is_caught_and_counted(
     hass: HomeAssistant,
     loaded_entry: MockConfigEntry,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    """Het bericht dat pyplejd liet crashen wordt opgevangen, geteld en één keer gemeld."""
-    site = loaded_entry.runtime_data
+    """Een bericht waar een apparaat op faalt, wordt opgevangen, geteld en één keer gemeld.
 
-    await site.manager.lastdata_callback(empty_state_message())
-    await site.manager.lastdata_callback(empty_state_message())
+    pyplejd 0.22.3 vangt een leeg bericht zelf al op, dus de fout komt hier van een
+    nepapparaat. De afscherming is er voor berichten die pyplejd nog niet kent.
+    """
+    site = loaded_entry.runtime_data
+    bad = add_failing_device(site)
+    try:
+        await site.manager.lastdata_callback(empty_state_message())
+        await site.manager.lastdata_callback(empty_state_message())
+    finally:
+        site.manager.devices.remove(bad)
 
     assert site.message_errors >= 2
     assert caplog.text.count("kon niet worden verwerkt") == 1
@@ -89,7 +120,11 @@ async def test_diagnostics_show_message_errors_without_addresses(
         "last_error_info": None,
     }
 
-    await site.manager.lastdata_callback(empty_state_message())
+    bad = add_failing_device(site)
+    try:
+        await site.manager.lastdata_callback(empty_state_message())
+    finally:
+        site.manager.devices.remove(bad)
 
     after = (await async_get_config_entry_diagnostics(hass, loaded_entry))["messages"]
     assert after["errors"] >= 1
