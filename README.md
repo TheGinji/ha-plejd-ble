@@ -202,7 +202,7 @@ actions:
 
 If a connection is open but no longer answers, it is dropped and made again, with a warning in the log.
 
-On the maker's installation, commands after a restart with pyplejd 0.22.0 sometimes had no effect on lights that were not the gateway, until the integration was reloaded. With pyplejd 0.22.1 it worked straight away after two restarts, through two different devices. That is why Plejd BLE moved to pyplejd 0.22.1. It now uses pyplejd 0.22.3.
+On the maker's installation, commands after a restart with pyplejd 0.22.0 sometimes had no effect on lights that were not the gateway, until the integration was reloaded. With pyplejd 0.22.1 it worked straight away after two restarts, through two different devices. That is why Plejd BLE moved to pyplejd 0.22.1. It now uses pyplejd 0.22.5.
 
 **The login is rejected.** Home Assistant then asks you to log in again. You can also change the login via the three dots next to the integration, under **Reconfigure**.
 
@@ -288,6 +288,7 @@ The maker's installation: 31 devices, a Raspberry Pi with built-in Bluetooth, Ho
 
 **Not tested yet:**
 - Relay outputs (the `switch` entity) on real hardware. They are covered by automated tests, but the maker has no device that Plejd reports as a relay. His REL-01-2P is set up as a light in the Plejd app, so it appears as a `light`. That includes the relay state after a restart, which comes from pyplejd 0.22.3.
+- Version 0.2.22 with pyplejd 0.22.5 on the maker's installation. That pyplejd cleans up a dropped Bluetooth link in a new way, so the first real test is a reconnect after the link drops.
 - An ESPHome proxy, sudden disconnection of the Bluetooth adapter, color temperature on other models than the spots and the LED strip tried above, and other installations.
 
 ## Support
